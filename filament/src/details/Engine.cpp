@@ -299,6 +299,7 @@ FEngine::FEngine(Builder const& builder) :
 
     LOG(INFO) << "FEngine (" << sizeof(void*) * 8 << " bits) created at " << this << " "
               << "(threading is " << (UTILS_HAS_THREADING ? "enabled)" : "disabled)");
+    LOG(INFO) << "Aescape Mode activated";     
 }
 
 uint32_t FEngine::getJobSystemThreadPoolSize(Config const& config) noexcept {

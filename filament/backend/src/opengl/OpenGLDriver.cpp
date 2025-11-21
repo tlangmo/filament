@@ -1657,7 +1657,6 @@ void OpenGLDriver::createDefaultRenderTargetR(
     rt->targets = TargetBufferFlags::COLOR0 | TargetBufferFlags::DEPTH;
     mHandleAllocator.associateTagToHandle(rth.getId(), std::move(tag));
 }
-
 void OpenGLDriver::createRenderTargetR(Handle<HwRenderTarget> rth,
         TargetBufferFlags const targets,
         uint32_t width,
@@ -1669,7 +1668,6 @@ void OpenGLDriver::createRenderTargetR(Handle<HwRenderTarget> rth,
         TargetBufferInfo stencil,
         ImmutableCString&& tag) {
     DEBUG_MARKER()
-
     GLRenderTarget* rt = construct<GLRenderTarget>(rth, width, height);
     glGenFramebuffers(1, &rt->gl.fbo);
 
@@ -1749,7 +1747,7 @@ void OpenGLDriver::createRenderTargetR(Handle<HwRenderTarget> rth,
 #ifndef FILAMENT_SILENCE_NOT_SUPPORTED_BY_ES2
     if (!getContext().isES2() &&
             (targets & TargetBufferFlags::DEPTH_AND_STENCIL) == TargetBufferFlags::DEPTH_AND_STENCIL) {
-        assert_invariant(depth.handle);
+                assert_invariant(depth.handle);
         // either we supplied only the depth handle or both depth/stencil are identical and not null
         if (depth.handle && (stencil.handle == depth.handle || !stencil.handle)) {
             rt->gl.depth = handle_cast<GLTexture*>(depth.handle);
@@ -1774,6 +1772,7 @@ void OpenGLDriver::createRenderTargetR(Handle<HwRenderTarget> rth,
             checkDimensions(rt->gl.stencil, stencil.level);
         }
     }
+ 
 
     // Verify that all attachments have the same dimensions.
     assert_invariant(any(targets & TargetBufferFlags::ALL));
